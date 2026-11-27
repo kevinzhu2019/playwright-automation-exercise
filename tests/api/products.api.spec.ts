@@ -1,10 +1,8 @@
 import { test, expect } from '@playwright/test';
-import { CheckoutPage } from '../../pages/CheckoutPage';
 import { ProductsApi } from '../../api/productsApi';
 
-test ('Verify Products and Brands API endpoint.', async({ page, request }) => {
+test ('Verify Products and Brands API endpoint.', async({ request }) => {
 
-    const checkoutPage = new CheckoutPage(page);
     const productsApi = new ProductsApi(request);
 
     await test.step('Get all products list.', async() => {

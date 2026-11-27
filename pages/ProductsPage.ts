@@ -115,9 +115,21 @@ export class ProductsPage {
     async hoverToProduct(product: string) {
         const productCard = this.page.locator('.single-products').filter({
             has: this.page.locator('.productinfo p', {
-                hasText: new RegExp(`^${product}$`)
+                hasText: new RegExp(`^${product}`)
             })
         });
+
+        console.log('Current URL:', this.page.url());
+
+        console.log('Total product cards:',
+            await this.page.locator('.single-products').count());
+
+        console.log('Product name:', product);
+
+        console.log('Matched product cards:',
+            await productCard.count());
+
+        console.log('All product names:', await this.page.locator('.productinfo p').allTextContents());
 
         await productCard.hover();
 

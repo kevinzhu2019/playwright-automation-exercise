@@ -9,7 +9,7 @@ test.use({
     }
 })
 
-test('Verify Login API with user details.', async({ page, request }) => {
+test('Verify Login API with user details.', async({ request }) => {
 
     const loginApi = new LoginApi(request);
     const validEmail = userData[0].email;

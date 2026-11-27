@@ -1,4 +1,6 @@
 import { expect, test } from '@playwright/test';
+import { TestUtils } from '../../utils/TestUtils';
+import { LoginPage } from '../../pages/LoginPage';
 import { ProductsPage } from '../../pages/ProductsPage';
 import { HomePage } from '../../pages/HomePage';
 import { CartPage } from '../../pages/CartPage';
@@ -6,8 +8,32 @@ import usersData from '../../test-data/users.json';
 import productsAddToCartData from '../../test-data/productsAddToCart.json';
 
 test('Verify cart page.', async({page}) => {
+    const loginPage = new LoginPage(page);
     const productsPage = new ProductsPage(page);
     const homePage = new HomePage(page);
+    const cartPage = new CartPage(page);
+
+    // Login to the website
+    await test.step("Login to the website.", async() => {
+        await loginPage.open();
+        await TestUtils.closeAdPopup(page);
+        
+    })
+
+    // Navigate to Cart page
+    await test.step('Navigate to Cart page.', async() => {
+        await homePage.gotoTopBannerPage("Cart");
+    })
+
+    // Remove any existing products in the cart if any
+    await test.step('Remove any existing products in the cart if any.', async() => {
+        await cartPage.clearCart();
+    })
+
+    // Navigate to Products page
+    await test.step('Navigate to Cart page.', async() => {
+        await homePage.gotoTopBannerPage("Products");
+    })
 
     // Verify product overlay and then add product to cart
     for (const product of productsAddToCartData) {
@@ -17,7 +43,7 @@ test('Verify cart page.', async({page}) => {
                 await productsPage.hoverToProduct(product.name);
                 // Verify product name, price and 'Add to Cart' button
                 const overlayProductName = page.locator(`//div[@class='overlay-content']/p[text()='${product.name}']`);
-                const priceLocator = page.locator(`//div[@class='overlay-content']/p[text()='${product.name}']/parent::div/p`);
+                const priceLocator = page.locator(`//div[@class='overlay-content']/p[text()='${product.name}']/parent::div/h2`);
                 const overlayAddtoCartBtn = page.locator(`//div[@class='overlay-content']/p[text()='${product.name}']/parent::div/a[text()='Add to cart']`);
                 await expect(overlayProductName).toBeVisible();
                 await expect(priceLocator).toHaveText(product.price);

@@ -130,7 +130,7 @@ test('Verify new user creation, update, verify and delete.', async({ request }) 
 
         // Assertion
         expect(getDeleteResponse.status()).toBe(200);
-        expect(getBody.responseCode).toBe(200);
+        expect(getBody.responseCode).toBe(404);
 
     })
     
